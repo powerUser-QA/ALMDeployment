@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{c45f3bb2-86f3-4b5d-a46f-591a759b27b1}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ppcoe_environmentname" select="1" icon="1" preview="1">
+        <row name="result" id="ppcoe_environmentrequestid">
+          <cell name="ppcoe_requestno" width="106" />
+          <cell name="ppcoe_environmentname" width="300" />
+          <cell name="ppcoe_envtype" width="100" />
+          <cell name="ppcoe_copilotenabled" width="128" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ppcoe_environmentrequest">
+          <attribute name="ppcoe_environmentrequestid" />
+          <attribute name="ppcoe_environmentname" />
+          <attribute name="createdon" />
+          <order attribute="ppcoe_environmentname" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="ppcoe_requestno" />
+          <attribute name="ppcoe_envtype" />
+          <attribute name="ppcoe_copilotenabled" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active EnvironmentRequests" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
