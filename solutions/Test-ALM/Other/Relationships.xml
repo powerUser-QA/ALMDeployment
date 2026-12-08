@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_ppcoe_environmentrequest" />
+  <EntityRelationship Name="lk_ppcoe_environmentrequest_createdby" />
+  <EntityRelationship Name="lk_ppcoe_environmentrequest_modifiedby" />
+  <EntityRelationship Name="owner_ppcoe_environmentrequest" />
+  <EntityRelationship Name="team_ppcoe_environmentrequest" />
+  <EntityRelationship Name="user_ppcoe_environmentrequest" />
+</EntityRelationships>

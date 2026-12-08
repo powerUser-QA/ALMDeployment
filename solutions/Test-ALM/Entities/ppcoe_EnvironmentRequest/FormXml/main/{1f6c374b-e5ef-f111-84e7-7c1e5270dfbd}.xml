@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{1f6c374b-e5ef-f111-84e7-7c1e5270dfbd}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{7e35d0e8-9fb8-48a1-8a21-8228ad2324b4}" IsUserDefined="1" name="New Tab" labelid="{b384f299-d93e-4f6b-b5a7-49ae2c1d2dc6}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{91f125fd-0db6-4ae6-b308-ae08fb9d45aa}" name="New Section" labelid="{923787ea-b1be-4026-bf13-482506e29ed9}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6f274c93-1366-494a-90e4-f36b93beaf7f}" labelid="{064ffa38-ee8a-4683-ace8-7ffb433164c7}">
+                        <labels>
+                          <label description="Environment Name" languagecode="1033" />
+                        </labels>
+                        <control id="ppcoe_environmentname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ppcoe_environmentname" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6bc734cb-a0c5-488f-95e2-21989ce7cc05}" locklevel="0" colspan="1" rowspan="1" labelid="{cb1265e2-ef3f-48e5-b4b2-67599dc714eb}">
+                        <labels>
+                          <label description="EnvType" languagecode="1033" />
+                        </labels>
+                        <control id="ppcoe_envtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ppcoe_envtype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c4d5cee8-7a0b-4585-9cdb-d3b75ddec06c}" locklevel="0" colspan="1" rowspan="1" labelid="{cf3c9469-5564-4642-b5b0-c8a44333ccde}">
+                        <labels>
+                          <label description="CopilotEnabled" languagecode="1033" />
+                        </labels>
+                        <control id="ppcoe_copilotenabled" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="ppcoe_copilotenabled" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{db9526dd-3eb8-4d6c-9c80-e83786195bb7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Has Database" languagecode="1033" />
+                        </labels>
+                        <control id="ppcoe_hasdatabase" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="ppcoe_hasdatabase" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{bf343eeb-7316-43a4-9e0f-019e2089ea08}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{b55acba5-1465-470a-aea2-dc851a3e7f34}" showlabel="false" labelid="{f9c22ad9-0afc-4009-bdd5-e05675e24d4c}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{330644de-88cb-472f-b495-48a60ad897dd}" showlabel="false" labelid="{f10a84d7-8f9e-4055-a253-612e62d1adec}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{6a03d0a4-0388-4707-b769-607527988a14}" showlabel="false" labelid="{b258a395-0415-4fa4-ad44-e559e9d4fda6}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{c1b3f3f6-ae4e-4fe3-a90d-643f89b94c8b}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Request No" languagecode="1033" />
+              </labels>
+              <control id="header_ppcoe_requestno" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ppcoe_requestno" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{f8270c4c-e389-4e97-ab3f-8081afd00d99}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{a0b284aa-8a2f-4f5c-8d17-10a8f20c3f05}" showlabel="false" labelid="{fc49e891-8dbb-4f06-b624-ce516349404b}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bea27bde-d8ed-48a4-9ae6-20b52ef9b1e4}" showlabel="false" labelid="{6be4c8a5-7038-4abf-b9ad-a8bd4d39f8d7}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{37ce263c-5b30-4a8c-b33a-67519ed5ab8e}" showlabel="false" labelid="{2c8bcdee-f211-435e-9619-138320d8be0a}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Env-Req-Main" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>
