@@ -1,8 +1,7 @@
 name: Deploy TestALM Solution to PROD
 
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,31 +12,42 @@ concurrency:
 
 jobs:
 
-  build:
-    name: Build Managed Solution
+  export:
+    name: Export Managed Solution from DEV
     runs-on: ubuntu-latest
 
     steps:
-
-      - name: Checkout Released Source
+      - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.release.tag_name }}
 
       - name: Install Power Platform Tools
         uses: microsoft/powerplatform-actions/actions-install@v1
 
-      - name: Create Output Folder
+      - name: Verify DEV Connection
+        uses: microsoft/powerplatform-actions/who-am-i@v1
+        with:
+          environment-url: ${{ vars.DEV_ENVIRONMENT_URL }}
+          app-id: ${{ vars.POWER_PLATFORM_APP_ID }}
+          client-secret: ${{ secrets.POWERPLATFORMSPN }}
+          tenant-id: ${{ vars.POWER_PLATFORM_TENANT_ID }}
+
+      - name: Create Export Folder
         run: mkdir -p out/managed
 
-      - name: Pack Managed Solution
-        uses: microsoft/powerplatform-actions/pack-solution@v1
+      - name: Export Managed Solution
+        uses: microsoft/powerplatform-actions/export-solution@v1
         with:
-          solution-folder: solutions/Test-ALM
-          solution-file: out/managed/TestALM_managed.zip
-          solution-type: Managed
+          environment-url: ${{ vars.DEV_ENVIRONMENT_URL }}
+          app-id: ${{ vars.POWER_PLATFORM_APP_ID }}
+          client-secret: ${{ secrets.POWERPLATFORMSPN }}
+          tenant-id: ${{ vars.POWER_PLATFORM_TENANT_ID }}
+          solution-name: ${{ vars.SOLUTION_NAME }}
+          solution-output-file: out/managed/TestALM_managed.zip
+          managed: true
+          run-asynchronously: true
+          max-async-wait-time: 60
 
-      - name: Upload Managed Solution Artifact
+      - name: Upload Managed Solution
         uses: actions/upload-artifact@v4
         with:
           name: TestALM-managed
@@ -45,18 +55,15 @@ jobs:
           if-no-files-found: error
 
   deploy:
-    name: Deploy Solution to PROD
-    needs: build
+    name: Deploy Managed Solution to PROD
+    needs: export
     runs-on: ubuntu-latest
 
     environment: production
 
     steps:
-
-      - name: Checkout Released Source
+      - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.release.tag_name }}
 
       - name: Install Power Platform Tools
         uses: microsoft/powerplatform-actions/actions-install@v1
@@ -75,7 +82,7 @@ jobs:
           client-secret: ${{ secrets.POWERPLATFORMSPN }}
           tenant-id: ${{ vars.POWER_PLATFORM_TENANT_ID }}
 
-      - name: Import Managed Solution into PROD
+      - name: Import Managed Solution
         uses: microsoft/powerplatform-actions/import-solution@v1
         with:
           environment-url: ${{ vars.PROD_ENVIRONMENT_URL }}
