@@ -1,0 +1,88 @@
+name: Deploy TestALM Solution to PROD
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: powerplatform-prod
+  cancel-in-progress: false
+
+jobs:
+
+  build:
+    name: Build Managed Solution
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Released Source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Install Power Platform Tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Create Output Folder
+        run: mkdir -p out/managed
+
+      - name: Pack Managed Solution
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-folder: solutions/Test-ALM
+          solution-file: out/managed/TestALM_managed.zip
+          solution-type: Managed
+
+      - name: Upload Managed Solution Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestALM-managed
+          path: out/managed/TestALM_managed.zip
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy Solution to PROD
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment: production
+
+    steps:
+
+      - name: Checkout Released Source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Install Power Platform Tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Download Managed Solution
+        uses: actions/download-artifact@v4
+        with:
+          name: TestALM-managed
+          path: out/managed
+
+      - name: Verify PROD Connection
+        uses: microsoft/powerplatform-actions/who-am-i@v1
+        with:
+          environment-url: ${{ vars.PROD_ENVIRONMENT_URL }}
+          app-id: ${{ vars.POWER_PLATFORM_APP_ID }}
+          client-secret: ${{ secrets.POWERPLATFORMSPN }}
+          tenant-id: ${{ vars.POWER_PLATFORM_TENANT_ID }}
+
+      - name: Import Managed Solution into PROD
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.PROD_ENVIRONMENT_URL }}
+          app-id: ${{ vars.POWER_PLATFORM_APP_ID }}
+          client-secret: ${{ secrets.POWERPLATFORMSPN }}
+          tenant-id: ${{ vars.POWER_PLATFORM_TENANT_ID }}
+          solution-file: out/managed/TestALM_managed.zip
+          publish-changes: true
+          run-asynchronously: true
+          max-async-wait-time: 60
