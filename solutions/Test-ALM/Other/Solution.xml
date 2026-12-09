@@ -6,7 +6,7 @@
       <LocalizedName description="Test-ALM" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.0</Version>
+    <Version>1.0.0.1</Version>
     <Managed>0</Managed>
     <Publisher>
       <UniqueName>ppcoe</UniqueName>
@@ -80,8 +80,23 @@
     <RootComponents>
       <RootComponent type="1" schemaName="ppcoe_environmentrequest" behavior="0" />
       <RootComponent type="29" id="{3234a471-e7ef-f111-84e7-7c1e5270dfbd}" behavior="0" />
+      <RootComponent type="300" schemaName="ppcoe_testapp_bf439" behavior="0" />
       <RootComponent type="62" schemaName="ppcoe_EnvCreation" behavior="0" />
+      <RootComponent type="80" schemaName="ppcoe_EnvCreation" behavior="0" />
     </RootComponents>
-    <MissingDependencies />
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="ppcoe_EnvCreation" displayName="EnvCreation" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.30">PowerAppsAppFramework_Anchor (1.0.0.30)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=ppcoe_EnvCreation,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="ppcoe_EnvCreation" id.settingdefinitionid.uniquename="AppChannel" />
+      </MissingDependency>
+    </MissingDependencies>
   </SolutionManifest>
 </ImportExportXml>
