@@ -80,6 +80,7 @@
     <RootComponents>
       <RootComponent type="1" schemaName="ppcoe_environmentrequest" behavior="0" />
       <RootComponent type="29" id="{3234a471-e7ef-f111-84e7-7c1e5270dfbd}" behavior="0" />
+      <RootComponent type="29" id="{81ab870f-caf3-f111-84e9-7c1e5270dfbd}" behavior="0" />
       <RootComponent type="300" schemaName="ppcoe_testapp_bf439" behavior="0" />
       <RootComponent type="62" schemaName="ppcoe_EnvCreation" behavior="0" />
       <RootComponent type="80" schemaName="ppcoe_EnvCreation" behavior="0" />
